@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f6f4;
+  --color-ink: #0c0d0f;
+  --color-graphite: #121417;
+  --color-mist: #e3e4df;
+  --color-muted: #dedfda;
+  --color-verdigris: #2c6e63;
+  --color-copper: #b0704a;
+
+  --font-sans:
+    "Schibsted Grotesk Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono:
+    "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" 1;
+    font-variation-settings: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-verdigris) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-verdigris);
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@keyframes hw-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(var(--hw-shift, 0px) * -1), 0, 0);
+  }
+}
+
+@keyframes hw-pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .hw-window-shadow {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+      0 0 0 1px rgba(12, 13, 15, 0.06),
+      0 32px 80px -28px rgba(12, 13, 15, 0.42),
+      0 10px 24px -18px rgba(12, 13, 15, 0.32);
+  }
+
+  .hw-hairline {
+    box-shadow: 0 0 0 1px rgba(12, 13, 15, 0.06);
+  }
+}
